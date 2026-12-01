@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Змейка — Лабораторная работа №6</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main class="snake-app">
+    <header class="hud">
+        <div class="title-block">
+            <h1>Змейка</h1>
+            <label class="speed-label" for="speed-select">
+                Скорость:
+                <select id="speed-select">
+                    <option value="slow">Медленно</option>
+                    <option value="normal" selected>Нормально</option>
+                    <option value="fast">Быстро</option>
+                </select>
+            </label>
+        </div>
+        <div class="scores">
+            <span>Счёт: <strong id="score-value">0</strong></span>
+            <span>Рекорд: <strong id="best-value">0</strong></span>
+        </div>
+    </header>
+
+    <div class="canvas-stage">
+        <canvas id="game-canvas" width="480" height="480" aria-label="Игровое поле Змейка"></canvas>
+
+        <div id="pause-overlay" class="overlay" hidden>
+            <h2>Пауза</h2>
+            <p>Нажмите «Пробел», чтобы продолжить</p>
+            <button type="button" id="resume-btn" class="primary-btn">Продолжить</button>
+        </div>
+
+        <div id="gameover-overlay" class="overlay" hidden>
+            <h2>Игра окончена</h2>
+            <p>Итоговый счёт: <strong id="final-score">0</strong></p>
+            <button type="button" id="restart-btn" class="primary-btn">Начать заново</button>
+        </div>
+    </div>
+
+    <footer class="controls-bar">
+        <div class="legend">
+            <span>Стрелки / WASD — движение</span>
+            <span>Пробел — пауза</span>
+            <span>Красный плод: +1 очко, +1 длина</span>
+            <span>Фиолетовая ягода: +3 очка, +2 длины</span>
+        </div>
+        <div class="buttons">
+            <button type="button" id="pause-btn" class="secondary-btn">Пауза</button>
+            <button type="button" id="new-game-btn" class="secondary-btn">Заново</button>
+        </div>
+    </footer>
+</main>
+</body>
+</html>
