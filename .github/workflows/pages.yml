@@ -42,6 +42,8 @@ jobs:
           cp task10-11/index.html _site/task10-11/
           cp -r task10-11/client _site/task10-11/
           cp README.md _site/
+          test -f _site/task8-9/index.html
+          grep -q "./assets/" _site/task8-9/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
