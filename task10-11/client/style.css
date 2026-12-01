@@ -63,6 +63,33 @@ body {
     color: var(--muted);
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.status-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--muted);
+}
+
+.status-pill.is-online {
+    border-color: var(--income);
+    color: var(--income);
+}
+
+.status-pill.is-offline {
+    border-color: var(--expense);
+    color: var(--expense);
+}
+
 .alert {
     padding: 12px 16px;
     border-radius: 8px;

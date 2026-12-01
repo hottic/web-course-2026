@@ -14,7 +14,11 @@
             <h1>Zen-Money</h1>
             <p class="subtitle">Учёт доходов и расходов (Express + SQLite)</p>
         </div>
-        <button type="button" id="theme-toggle" class="secondary-btn">Тёмная тема</button>
+        <div class="topbar-actions">
+            <span id="server-status" class="status-pill">Проверка сервера…</span>
+            <button type="button" id="reconnect-btn" class="secondary-btn" hidden>Повторить</button>
+            <button type="button" id="theme-toggle" class="secondary-btn">Тёмная тема</button>
+        </div>
     </header>
 
     <div id="alert-box" class="alert" role="alert" hidden></div>

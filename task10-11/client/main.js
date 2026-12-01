@@ -10,6 +10,7 @@ import {
     getTodayIsoDate,
     createElementsMap,
     showAlert,
+    setServerStatus,
     applyTheme,
     renderCategorySelect,
     renderSummary,
@@ -68,8 +69,12 @@ function createAppController() {
             syncFormCategories();
             renderCategorySelect(elements.filterCategory, state.categories, true);
             elements.filterCategory.value = state.settings.filters.category_id;
+            setServerStatus(elements, true);
+            return true;
         } catch (err) {
+            setServerStatus(elements, false);
             showAlert(elements, err.message);
+            return false;
         }
     }
 
@@ -81,8 +86,12 @@ function createAppController() {
                 onDelete: handleDeleteTransaction,
             });
             renderSummary(elements, transactions);
+            setServerStatus(elements, true);
+            return true;
         } catch (err) {
+            setServerStatus(elements, false);
             showAlert(elements, err.message);
+            return false;
         }
     }
 
@@ -176,9 +185,14 @@ function createAppController() {
         }
 
         try {
-            await createCategory({ name, type });
+            const createdCategory = await createCategory({ name, type });
             elements.catName.value = '';
             await loadCategories();
+            if (createdCategory && createdCategory.id) {
+                elements.txType.value = createdCategory.type;
+                syncFormCategories();
+                elements.txCategory.value = String(createdCategory.id);
+            }
             showAlert(elements, 'Категория создана', true);
         } catch (err) {
             showAlert(elements, err.message);
@@ -209,10 +223,20 @@ function createAppController() {
         saveUiSettings(state.settings);
     }
 
+    async function reconnectAll() {
+        showAlert(elements, '');
+        const categoriesOk = await loadCategories();
+        syncFilterControls();
+        if (categoriesOk) {
+            await loadTransactions();
+        }
+    }
+
     async function init() {
         applyTheme(elements, state.settings.theme);
         elements.txDate.value = getTodayIsoDate();
 
+        elements.reconnectBtn.addEventListener('click', reconnectAll);
         elements.themeToggleBtn.addEventListener('click', handleThemeToggle);
         elements.txType.addEventListener('change', syncFormCategories);
         elements.txForm.addEventListener('submit', handleTransactionSubmit);
@@ -226,9 +250,7 @@ function createAppController() {
             elements.filterTo,
         ].forEach((input) => input.addEventListener('change', handleFilterChange));
 
-        await loadCategories();
-        syncFilterControls();
-        await loadTransactions();
+        await reconnectAll();
     }
 
     return { init };

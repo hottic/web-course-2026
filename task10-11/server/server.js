@@ -9,6 +9,10 @@ const transactionsRouter = require('./routes/transactions');
 const app = express();
 const PORT = 3001;
 
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  next();
+});
 app.use(cors());
 app.use(express.json());
 

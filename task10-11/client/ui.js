@@ -8,6 +8,8 @@ export function getTodayIsoDate() {
 
 export function createElementsMap() {
     return {
+        serverStatusEl: document.getElementById('server-status'),
+        reconnectBtn: document.getElementById('reconnect-btn'),
         themeToggleBtn: document.getElementById('theme-toggle'),
         alertBox: document.getElementById('alert-box'),
         totalIncomeEl: document.getElementById('total-income'),
@@ -45,6 +47,16 @@ export function showAlert(elements, message, isSuccess = false) {
     elements.alertBox.hidden = false;
     elements.alertBox.textContent = message;
     elements.alertBox.className = isSuccess ? 'alert is-success' : 'alert';
+}
+
+export function setServerStatus(elements, isOnline) {
+    elements.serverStatusEl.textContent = isOnline
+        ? 'Сервер: localhost:3001'
+        : 'Сервер: не запущен';
+    elements.serverStatusEl.className = isOnline
+        ? 'status-pill is-online'
+        : 'status-pill is-offline';
+    elements.reconnectBtn.hidden = isOnline;
 }
 
 export function applyTheme(elements, theme) {
