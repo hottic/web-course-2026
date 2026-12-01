@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента постов — Лабораторная работа №7</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <h1>Лента постов</h1>
+                <p id="posts-summary" class="summary">Загружено постов: 0</p>
+            </div>
+            <div class="filters">
+                <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Поиск по заголовку..."
+                    autocomplete="off"
+                    aria-label="Поиск по заголовку"
+                >
+                <select id="author-select" class="author-select" aria-label="Фильтр по автору">
+                    <option value="">Все авторы</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="feed-container">
+        <section id="posts-list" class="posts-list" aria-live="polite"></section>
+
+        <div id="loader-box" class="status-box" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Загрузка постов…</span>
+        </div>
+
+        <div id="error-box" class="status-box is-error" role="alert" hidden>
+            <span id="error-text"></span>
+            <button type="button" id="retry-btn" class="retry-btn">Повторить</button>
+        </div>
+
+        <p id="empty-box" class="status-box" hidden>По вашему запросу среди загруженных постов ничего не найдено.</p>
+        <p id="end-box" class="status-box" hidden>Больше постов нет</p>
+    </main>
+</div>
+</body>
+</html>
