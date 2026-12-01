@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen-Money — Учёт финансов</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="layout">
+    <header class="topbar">
+        <div>
+            <h1>Zen-Money</h1>
+            <p class="subtitle">Учёт доходов и расходов (Express + SQLite)</p>
+        </div>
+        <button type="button" id="theme-toggle" class="secondary-btn">Тёмная тема</button>
+    </header>
+
+    <div id="alert-box" class="alert" role="alert" hidden></div>
+
+    <section class="summary-grid" aria-label="Финансовая сводка">
+        <article class="summary-card income">
+            <span class="summary-label">Доходы</span>
+            <strong id="total-income" class="summary-value">0.00 ₽</strong>
+        </article>
+        <article class="summary-card expense">
+            <span class="summary-label">Расходы</span>
+            <strong id="total-expense" class="summary-value">0.00 ₽</strong>
+        </article>
+        <article class="summary-card balance">
+            <span class="summary-label">Баланс</span>
+            <strong id="total-balance" class="summary-value">0.00 ₽</strong>
+        </article>
+    </section>
+
+    <div class="columns">
+        <aside class="sidebar">
+            <section class="panel">
+                <h2 id="form-title">Новая операция</h2>
+                <form id="transaction-form" class="stack-form" novalidate>
+                    <label>
+                        Тип
+                        <select id="tx-type">
+                            <option value="expense">Расход</option>
+                            <option value="income">Доход</option>
+                        </select>
+                    </label>
+                    <label>
+                        Категория
+                        <select id="tx-category"></select>
+                    </label>
+                    <label>
+                        Сумма
+                        <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00">
+                    </label>
+                    <label>
+                        Дата
+                        <input type="date" id="tx-date">
+                    </label>
+                    <label>
+                        Комментарий
+                        <input type="text" id="tx-comment" maxlength="120" placeholder="Необязательно">
+                    </label>
+                    <div class="form-actions">
+                        <button type="submit" id="tx-submit-btn" class="primary-btn">Добавить</button>
+                        <button type="button" id="tx-cancel-btn" class="secondary-btn" hidden>Отмена</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Новая категория</h2>
+                <form id="category-form" class="stack-form" novalidate>
+                    <label>
+                        Название
+                        <input type="text" id="cat-name" maxlength="60" placeholder="Например: Подписки">
+                    </label>
+                    <label>
+                        Тип
+                        <select id="cat-type">
+                            <option value="expense">Расход</option>
+                            <option value="income">Доход</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="secondary-btn">Создать категорию</button>
+                </form>
+            </section>
+        </aside>
+
+        <main class="content">
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Операции</h2>
+                    <button type="button" id="filter-reset-btn" class="secondary-btn">Сбросить фильтры</button>
+                </div>
+
+                <div class="filters-grid">
+                    <label>
+                        Тип
+                        <select id="filter-type">
+                            <option value="">Все</option>
+                            <option value="income">Доходы</option>
+                            <option value="expense">Расходы</option>
+                        </select>
+                    </label>
+                    <label>
+                        Категория
+                        <select id="filter-category">
+                            <option value="">Все категории</option>
+                        </select>
+                    </label>
+                    <label>
+                        С даты
+                        <input type="date" id="filter-from">
+                    </label>
+                    <label>
+                        По дату
+                        <input type="date" id="filter-to">
+                    </label>
+                </div>
+
+                <div id="transactions-list" class="transactions-list"></div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
