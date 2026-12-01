@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon — Лабораторная работа №5</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main class="simon-app">
+    <header class="header">
+        <h1>Simon</h1>
+        <div class="stats">
+            <span>Уровень: <strong id="level-value">0</strong></span>
+            <span>Рекорд: <strong id="best-value">0</strong></span>
+        </div>
+    </header>
+
+    <section class="board-wrapper" aria-label="Игровое поле Simon">
+        <div class="simon-board">
+            <button type="button" class="sector sector-green" data-sector="0" aria-label="Зелёный сектор" disabled></button>
+            <button type="button" class="sector sector-red" data-sector="1" aria-label="Красный сектор" disabled></button>
+            <button type="button" class="sector sector-amber" data-sector="2" aria-label="Жёлтый сектор" disabled></button>
+            <button type="button" class="sector sector-blue" data-sector="3" aria-label="Синий сектор" disabled></button>
+            <div class="center-hub">
+                <span class="hub-caption">РАУНД</span>
+                <strong id="hub-level" class="hub-level">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <p id="status-text" class="status-text" role="status" aria-live="polite">Нажмите «Старт», чтобы начать игру</p>
+
+    <div class="controls">
+        <button type="button" id="start-btn" class="primary-btn">Старт</button>
+        <button type="button" id="sound-btn" class="secondary-btn" aria-pressed="true">Звук: вкл</button>
+    </div>
+</main>
+</body>
+</html>
