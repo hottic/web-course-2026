@@ -36,6 +36,9 @@ function TodoItem({ todo, onToggle, onDelete, onEdit }) {
             className="text-input"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setIsEditing(false);
+            }}
             aria-label="Редактировать текст задачи"
             autoFocus
           />

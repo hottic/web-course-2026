@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import TodoForm from './components/TodoForm.jsx';
 import Filters from './components/Filters.jsx';
 import SortSelect from './components/SortSelect.jsx';
@@ -17,23 +17,29 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
+  const seqRef = useRef(0);
+
+  const createUniqueStamp = useCallback(() => {
+    seqRef.current += 1;
+    return Date.now() * 1000 + (seqRef.current % 1000);
+  }, []);
 
   useEffect(() => {
     saveTodosToStorage(todos);
   }, [todos]);
 
   const addTodo = useCallback((text, completed) => {
-    const now = Date.now();
+    const stamp = createUniqueStamp();
     setTodos((prev) => [
       ...prev,
       {
-        id: now + Math.floor(Math.random() * 1000),
+        id: stamp,
         text,
         completed,
-        createdAt: now,
+        createdAt: stamp,
       },
     ]);
-  }, []);
+  }, [createUniqueStamp]);
 
   const toggleTodo = useCallback((id) => {
     setTodos((prev) =>
@@ -61,20 +67,22 @@ function App() {
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
-      const baseTime = Date.now();
-      const imported = data.map((item, index) => ({
-        id: baseTime + index + Math.floor(Math.random() * 1000),
-        text: item.title,
-        completed: Boolean(item.completed),
-        createdAt: baseTime + index,
-      }));
+      const imported = data.map((item) => {
+        const stamp = createUniqueStamp();
+        return {
+          id: stamp,
+          text: item.title,
+          completed: Boolean(item.completed),
+          createdAt: stamp,
+        };
+      });
       setTodos((prev) => [...prev, ...imported]);
     } catch {
       setApiError('Не удалось загрузить задачи из JSONPlaceholder.');
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [createUniqueStamp]);
 
   const visibleTodos = useMemo(() => {
     const activeFilter = FILTERS.find((item) => item.id === filterId) || FILTERS[0];
